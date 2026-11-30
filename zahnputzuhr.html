@@ -636,7 +636,10 @@
     }
   });
 
-  resetBtn.addEventListener("click", resetAll);
+  resetBtn.addEventListener("click", () => {
+    resetAll();
+    resetSpotifyPlayback();
+  });
 
   // ---- Initialzustand ----
   resetAll();
@@ -823,6 +826,14 @@
       method: method,
       headers: { "Authorization": "Bearer " + token }
     });
+  }
+
+  // Reset-Button: Musik anhalten und an den Anfang des Titels zurücksetzen
+  function resetSpotifyPlayback() {
+    if (!spotifyPlayer) return;
+    spotifyPlayer.pause()
+      .then(() => spotifyPlayer.seek(0))
+      .catch(() => { /* Player nicht bereit: Timer-Reset funktioniert trotzdem */ });
   }
 
   async function spotifyPlayTrackForMode() {
